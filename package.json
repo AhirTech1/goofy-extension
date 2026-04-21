@@ -1,0 +1,84 @@
+{
+  "name": "goofy-code-health-sounds",
+  "displayName": "Goofy Code Health Sounds",
+  "description": "Plays bundled sounds for diagnostics, build, and test task outcomes.",
+  "version": "0.0.1",
+  "publisher": "BhavyaLadumor",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BhavyaLadumor/goofy-code-health-sounds.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.88.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "audio",
+    "sound",
+    "diagnostics",
+    "tasks",
+    "build",
+    "test"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "goofyCodeHealthSounds.testDamage",
+        "title": "Goofy Sounds: Test Damage Sound"
+      }
+    ],
+    "configuration": {
+      "title": "Goofy Code Health Sounds",
+      "properties": {
+        "goofyCodeHealthSounds.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable all sound effects."
+        },
+        "goofyCodeHealthSounds.volume": {
+          "type": "number",
+          "default": 0.8,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Global sound volume from 0.0 to 1.0."
+        },
+        "goofyCodeHealthSounds.diagnosticsOnSaveOnly": {
+          "type": "boolean",
+          "default": false,
+          "description": "Play diagnostics sounds after file save only (prevents early typing noise)."
+        },
+        "goofyCodeHealthSounds.diagnosticsDebounceMs": {
+          "type": "number",
+          "default": 1200,
+          "minimum": 0,
+          "description": "Delay before diagnostics sounds are played, in milliseconds."
+        },
+        "goofyCodeHealthSounds.terminalRunSounds.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play victory/fatal sounds for normal terminal run commands when shell integration reports an exit code."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.12",
+    "@types/vscode": "^1.88.0",
+    "typescript": "^5.5.4"
+  },
+  "dependencies": {
+    "play-sound": "^1.1.6"
+  }
+}
